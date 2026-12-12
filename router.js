@@ -1,5 +1,4 @@
 (function(){
-  function findLiveChannel(channels,id){return channels.find(c=>String(c.id||c.name)===String(id))}
   async function dispatch(route){
     const R=window.bouyonRouter;
     if(!R)return;
@@ -18,15 +17,6 @@
     if(route.mode==='anime'){
       try{const x=await R.fetchAnimeById(route.id);R.playAnime(x,Number(route.episode)||1,'sub')}
       catch(e){R.showHome()}
-      return;
-    }
-    if(route.mode==='live'){
-      try{
-        const channels=await R.ensureLiveChannels();
-        const c=findLiveChannel(channels,route.id);
-        if(c&&typeof window.playLive==='function')window.playLive(c);
-        else R.showBrowse('live');
-      }catch(e){R.showHome()}
       return;
     }
     R.showHome();
